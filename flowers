@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pour Toi 💖</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            overflow: hidden;
+            font-family: "Arial", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        p {
+            font-size: 1.3em;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div>
+    <h1>💖 Joyeuse Saint-Valentin 💖</h1>
+    <p>Ces fleurs sont pour toi 🌹💐</p>
+    <p>Je t’aime plus que tout 💕✨</p>
+</div>
+
+<script>
+    const flowers = ["💐","🌹","🌷","🌸","🌺","🌻","💖","💕","💝"];
+
+    function createFlower() {
+        const flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+        flower.style.fontSize = (20 + Math.random() * 25) + "px";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+            flower.remove();
+        }, 8000);
+    }
+
+    setInterval(createFlower, 300);
+</script>
+
+</body>
+</html>
